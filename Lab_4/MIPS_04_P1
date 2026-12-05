@@ -1,0 +1,36 @@
+# Author: Harrison Tinley
+.text
+
+start_while:
+#body of while loop
+#tell user to input number
+li $v0, 4
+la $a0, string1
+syscall
+#now get the integer
+li $v0, 5
+syscall
+move $t0, $v0 #the number the user types is in t0 now
+
+bltz $t0, end_while #exit while loop if number < 0
+
+add $t1, $t1, $t0 # add the number the user entered to total
+j start_while
+
+end_while:
+#print ending message
+li $v0, 4
+la $a0, string2
+syscall
+
+li $v0, 1
+move $a0, $t1 
+syscall #prints amount of numbers entered
+
+li $v0, 10
+syscall
+
+.data
+string1: .asciiz "Enter a number: "
+string2: .asciiz "Sum of numbers entered before negative: "
+  

@@ -1,0 +1,36 @@
+# Author: Harrison Tinley
+.text
+
+start_for:
+bge $t1, 5, end_for #exit for loop if counter t1 >= 5
+#body of for loop
+#tell user to input number
+li $v0, 4
+la $a0, string1
+syscall
+#now get the integer
+li $v0, 5
+syscall
+add $t0, $t0, $v0 #adds the number the user typed to the total
+
+addi $t1, $t1, 1 # add 1 to t1 as a counter
+
+j start_for
+
+end_for:
+#print ending message
+li $v0, 4
+la $a0, string2
+syscall
+
+li $v0, 1
+move $a0, $t0 
+syscall #prints amount of numbers entered
+
+li $v0, 10
+syscall
+
+.data
+string1: .asciiz "Enter a number: "
+string2: .asciiz "Sum of your 5 numbers: "
+  

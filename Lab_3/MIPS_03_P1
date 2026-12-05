@@ -1,0 +1,37 @@
+# Author: Harrison Tinley
+.text
+main:
+
+    # puts 10 in t0 for later use
+    li $t0, 10
+    
+    # get the number from the user and store it in t1
+    la $a0, prompt
+    li $v0, 4
+    syscall 
+    li $v0, 5
+    syscall
+    move $t1, $v0 
+    
+    # jump to part2 if t1 is greater than or equal to 10
+    bge $t1, $t0, is_greater
+    
+is_less:
+    la $a0, less
+    li $v0, 4
+    syscall
+    j end
+
+is_greater:
+    la $a0, greater
+    li $v0, 4
+    syscall
+        
+end:
+    li $v0, 10
+    syscall
+    
+.data
+    greater: .asciiz "Your number is greater than or equal to 10."
+    less: .asciiz "Your number is less than 10"
+    prompt: .asciiz "Enter a number: "

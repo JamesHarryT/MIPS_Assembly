@@ -1,0 +1,59 @@
+#Author: Harrison Tinley
+.text
+main:
+ 
+# get the number from the user and store it in t0
+la $a0, prompt
+li $v0, 4
+syscall 
+li $v0, 5
+syscall
+move $t0, $v0 
+
+blt $t0, 5, is_less
+blt $t0, 10, is_5_to_9
+blt $t0, 15, is_10_to_14
+blt $t0, 21, is_15_to_20
+
+is_greater:
+	la $a0, greater_than
+    	li $v0, 4
+    	syscall
+    	j end
+
+is_less:
+	la $a0, less_than
+    	li $v0, 4
+    	syscall
+    	j end
+
+is_5_to_9:
+	la $a0, is_5_9
+    	li $v0, 4
+    	syscall
+    	j end
+
+
+is_10_to_14:
+	la $a0, is_10_14
+    	li $v0, 4
+    	syscall
+    	j end
+    	
+
+is_15_to_20:
+	la $a0, is_15_20
+    	li $v0, 4
+    	syscall
+
+end:
+	li $v0, 10
+	syscall
+
+.data
+less_than: .asciiz "Your number is less than 5"
+is_5_9: .asciiz "Your number is between 5 and 9 inclusive"
+is_10_14: .asciiz "Your number is between 10 and 14 inclusive"
+is_15_20: .asciiz "Your number is between 15 and 20 inclusive"
+greater_than: .asciiz "Your number is greater than 20"
+prompt: .asciiz "Enter a number: "
